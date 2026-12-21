@@ -1,0 +1,4 @@
+interface:
+  display_name: "붕 디자인 시스템"
+  short_description: "붕 공통 부품으로 수업 준비실, 학생 활동과 운영자 화면을 설계하고 검증합니다."
+  default_prompt: "$booong-design으로 이 화면을 붕의 공통 부품과 문구 기준에 맞춰 개선하고 휴대폰과 데스크톱에서 확인해 줘."

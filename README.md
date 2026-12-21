@@ -4,7 +4,19 @@ Shared BOOONG design tokens, base styles, and legacy-compatible UI components.
 
 Version 2 adds Atomic/Semantic color tokens, projector-friendly text contrast, motion tokens, and new feedback/state components while preserving legacy aliases.
 
-## Install
+## booong-design
+
+[붕 디자인 스킬](skills/booong-design/SKILL.md)은 화면을 설계하고 검토할 때 사용할 공통 CSS와 선택 UI 예시를 포함합니다. Node.js가 설치된 환경에서 프로젝트 폴더를 열고 다음 명령을 실행하세요.
+
+```bash
+npx skills add yadoran-2025/booong-design-system --skill booong-design
+```
+
+사용할 도구와 설치 범위를 선택한 뒤 새 대화에서 이렇게 요청해 보세요.
+
+> $booong-design으로 이 화면을 개선하고 휴대폰과 데스크톱에서 확인해 줘.
+
+Codex용으로 현재 프로젝트에 바로 설치하려면 명령 끝에 `-a codex -y`를 붙이세요.
 
 ## 내 프로젝트에 적용하는 법
 
