@@ -569,6 +569,54 @@ a.ui-link:is(.reference,.destination):hover{background:#e0eaff;color:var(--color
   border-inline-start: 1px solid var(--control-line);
 }
 .tool-header__top > .nav-return { flex: none; margin-inline-start: auto; }
+/* Operator location and signed-in account stay together as the header wraps. */
+.tool-header__operator { min-block-size: 72px; }
+.tool-header__path, .tool-header__account, .admin-identity:not([hidden]) {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  gap: var(--space-2);
+}
+.tool-header__path .tool-header__brand::after {
+  content: "";
+  border-inline-end: 1px solid var(--control-line);
+  block-size: 1.5rem;
+  margin-inline: var(--space-2);
+}
+body .tool-header__path .nav-return:not([hidden]) {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+}
+body .tool-header__path .nav-return:not([hidden])::before { content: none; }
+body .tool-header__path .nav-return:not([hidden]):is(:hover,:focus-visible) {
+  text-decoration: underline;
+  color: var(--color-action);
+}
+.tool-header__path > svg { flex: none; color: var(--color-control-border); }
+.tool-header__path > :is(h1,.tool-header__title) {
+  font: 750 var(--text-xl)/1.35 var(--font-sans);
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.tool-header__account { margin-inline-start: auto; gap: var(--space-5); }
+.admin-identity:not([hidden]) { font-size: var(--text-sm); color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.admin-identity svg { flex: none; color: var(--color-action); }
+.tool-header__account .tool-header__home {
+  flex: none;
+  background: var(--color-action-selected);
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--color-action-hover);
+  white-space: nowrap;
+}
+.tool-header__account .tool-header__home:is(:focus-visible,:hover) { text-decoration: underline; }
+.tool-header__operator + .tool-header__links:not(.booong-tabs) { min-block-size: var(--control-height); }
 .tool-header__links { gap: var(--space-1) var(--space-4); }
 .tool-header__links > a.ui-link, .tool-header__actions > a.ui-link {
   display: inline-flex;
@@ -622,8 +670,20 @@ a.ui-link:is(.reference,.destination):hover{background:#e0eaff;color:var(--color
   .tool-header__top > .tool-header__brand + :is(h1,.tool-header__title) { padding-inline-start: 0; border: 0; }
   .tool-header__tabs > :is(button,a), .tool-header__bar .btn { font-size: var(--type-caption); }
   body .tool-header__top > .nav-return:not([hidden]) { padding-inline: var(--space-2); font-size: var(--type-caption); }
+  .tool-header__operator .tool-header__path .tool-header__brand { display: inline-flex; min-inline-size: 44px; gap: 0; }
+  .tool-header__path .tool-header__brand::after { margin-inline: var(--space-3) 0; }
+  .tool-header__path > :is(h1,.tool-header__title) { font-size: var(--text-lg); }
+  .tool-header__account { gap: var(--space-3); }
+}
+@container tool-header (min-width: 710px) and (max-width: 850px) {
+  .tool-header__operator .tool-header__path .tool-header__brand { font-size: 1.0625rem; gap: var(--space-2); }
+  .tool-header__path .tool-header__brand::after { margin-inline-start: var(--space-1); }
 }
 @container tool-header (max-width: 670px) {
+  .tool-header__operator .tool-header__account:has(.admin-identity:not([hidden])) { flex-basis: 100%; justify-content: space-between; }
+  .tool-header__path { gap: var(--space-1); }
+  .tool-header__account .tool-header__home { padding-inline: var(--space-2); font-size: var(--type-caption); }
+
   .tool-header__top { gap: 0 var(--space-2); }
   .tool-header__top > :is(h1,.tool-header__title) { flex-basis: 5rem; font-size: 1.0625rem; }
   .tool-header__top > .tool-header__links { order: 1; flex-basis: 100%; }
